@@ -1,0 +1,67 @@
+local ScreenGui = Instance.new("ScreenGui")
+local Frame = Instance.new("Frame")
+local TextLabel = Instance.new("TextLabel")
+local TextButton = Instance.new("TextButton")
+
+ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+Frame.Parent = ScreenGui
+Frame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Frame.Size = UDim2.new(0.5, 0, 0.5, 0)
+Frame.Position = UDim2.new(0.25, 0, 0.25, 0)
+Frame.BorderSizePixel = 0
+Frame.BackgroundTransparency = 0.5
+Frame.BorderRadius = UDim.new(0.1, 0)
+
+TextLabel.Parent = Frame
+TextLabel.Text = "Hello user click the button under"
+TextLabel.Size = UDim2.new(1, 0, 0.3, 0)
+TextLabel.Position = UDim2.new(0, 0, 0, 0)
+TextLabel.BackgroundTransparency = 1
+TextLabel.TextColor3 = Color3.fromRGB(0, 0, 0)
+TextLabel.TextScaled = true
+
+TextButton.Parent = Frame
+TextButton.Text = "Click me im cute"
+TextButton.Size = UDim2.new(0.5, 0, 0.3, 0)
+TextButton.Position = UDim2.new(0.25, 0, 0.4, 0)
+TextButton.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+TextButton.BorderSizePixel = 0
+TextButton.BorderRadius = UDim.new(0.1, 0)
+
+TextButton.MouseButton1Click:Connect(function()
+    Frame.Visible = false
+    local blackScreen = Instance.new("Frame")
+    blackScreen.Parent = ScreenGui
+    blackScreen.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    blackScreen.Size = UDim2.new(1, 0, 1, 0)
+    blackScreen.Position = UDim2.new(0, 0, 0, 0)
+    blackScreen.BorderSizePixel = 0
+
+    local message1 = Instance.new("TextLabel")
+    message1.Parent = blackScreen
+    message1.Text = "kakarot u bum"
+    message1.Size = UDim2.new(1, 0, 0.1, 0)
+    message1.Position = UDim2.new(0, 0, 0.4, 0)
+    message1.BackgroundTransparency = 1
+    message1.TextColor3 = Color3.fromRGB(255, 0, 0)
+    message1.TextScaled = true
+
+    wait(2)
+
+    message1:TweenTransparency(1, Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 1, true)
+    wait(1)
+
+    local message2 = Instance.new("TextLabel")
+    message2.Parent = blackScreen
+    message2.Text = "ur cooked"
+    message2.Size = UDim2.new(1, 0, 0.1, 0)
+    message2.Position = UDim2.new(0, 0, 0.4, 0)
+    message2.BackgroundTransparency = 1
+    message2.TextColor3 = Color3.fromRGB(255, 0, 0)
+    message2.TextScaled = true
+
+    message2:TweenTransparency(0, Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 1, true)
+    wait(1)
+    message2:TweenTransparency(1, Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 1, true)
+end)
